@@ -92,26 +92,33 @@
             <div class="start-copy">
               <p class="kicker">Ortografia en lletra lligada · 7 anys</p>
               <h1 id="start-heading" class="hero-title">
-                Tria la paraula ben escrita
+                Escolta i tria la paraula correcta
               </h1>
               <p class="hero-desc">
-                Llegeix cada frase amb atenció i toca la paraula correcta en lletra lligada per completar la història sobre com tenir una bona salut.
+                Practica l'ortografia en lletra lligada escoltant cada paraula i diferenciant sons com la <strong>d</strong>, la <strong>r</strong> suau i la <strong>rr</strong> forta.
               </p>
 
-              <div class="sample-strip" aria-hidden="true">
-                <div class="pauta-sample">
-                  <span class="lligada sample-word">salut</span>
-                </div>
-                <span class="sample-caption">15 paraules clau del text escolar</span>
+              <div class="level-selector" role="radiogroup" aria-label="Tria el nivell de joc">
+                <button type="button" class="level-card is-active" data-level="salut" role="radio" aria-checked="true">
+                  <span class="level-title">Nivell 1: Text de la salut</span>
+                  <span class="level-meta">15 paraules del text escolar</span>
+                </button>
+                <button type="button" class="level-card" data-level="dr" role="radio" aria-checked="false">
+                  <span class="level-title">Nivell 2: Repte D i R</span>
+                  <span class="level-meta">10 paraules · d, r suau, rr forta i d/t</span>
+                </button>
               </div>
 
-              <div class="mode-selector" role="group" aria-label="Ordre de les paraules">
-                <button type="button" class="mode-btn is-active" data-mode="order" aria-pressed="true">
-                  En ordre del text
-                </button>
-                <button type="button" class="mode-btn" data-mode="shuffle" aria-pressed="false">
-                  Paraules barrejades
-                </button>
+              <div class="mode-row">
+                <div class="mode-selector" role="group" aria-label="Ordre de les paraules">
+                  <button type="button" class="mode-btn is-active" data-mode="order" aria-pressed="true">
+                    En ordre
+                  </button>
+                  <button type="button" class="mode-btn" data-mode="shuffle" aria-pressed="false">
+                    Barrejades
+                  </button>
+                </div>
+                <p id="best-score-note" class="best-score-note tabular-nums" hidden></p>
               </div>
 
               <div class="start-cta-row">
@@ -122,7 +129,6 @@
                     <polyline points="12 5 19 12 12 19"></polyline>
                   </svg>
                 </button>
-                <p id="best-score-note" class="best-score-note tabular-nums" hidden></p>
               </div>
             </div>
 
@@ -186,10 +192,27 @@
               </div>
             </div>
 
-            <!-- Question prompt -->
-            <p class="question-prompt" id="question-prompt">
-              Quina paraula està ben escrita?
-            </p>
+            <!-- Prominent Word Audio & Prompt Bar -->
+            <div class="word-audio-row">
+              <button
+                type="button"
+                id="btn-speak-word"
+                class="btn-speak-word"
+                aria-label="Escoltar la paraula en català"
+              >
+                <span class="speaker-circle" aria-hidden="true">
+                  <svg class="speaker-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </span>
+                <span class="speak-word-text">Escolta la paraula</span>
+              </button>
+              <p class="question-prompt" id="question-prompt">
+                Quina paraula està ben escrita?
+              </p>
+            </div>
 
             <!-- Two Huge Word Option Cards -->
             <div class="options-grid" role="group" aria-labelledby="question-prompt">
@@ -243,7 +266,7 @@
 
             <div class="story-sheet">
               <div class="story-sheet-header">
-                <span class="context-kicker">El text complet ben escrit</span>
+                <span id="story-sheet-title" class="context-kicker">El text complet ben escrit</span>
                 <button
                   type="button"
                   id="btn-speak-story"
@@ -255,7 +278,7 @@
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                   </svg>
-                  <span>Escolta el text</span>
+                  <span id="btn-speak-story-label">Escolta el text</span>
                 </button>
               </div>
 
@@ -270,8 +293,8 @@
                 </svg>
                 <span>Tornar a jugar</span>
               </button>
-              <button type="button" id="btn-play-shuffle" class="btn-secondary btn-lg">
-                <span>Jugar barrejat</span>
+              <button type="button" id="btn-switch-level" class="btn-secondary btn-lg">
+                <span id="btn-switch-level-label">Provar el Nivell 2: Repte D i R</span>
               </button>
             </div>
           </div>

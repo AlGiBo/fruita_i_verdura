@@ -1,9 +1,10 @@
 /**
  * Lletres amb Salut — Joc educatiu d'ortografia en català (lletra lligada)
+ * Nivell 1: Text de la salut · Nivell 2: Repte D, R suau i RR forta
  * Desenvolupat en JavaScript pur (ES Module), sense dependències externes.
  */
 
-const STORAGE_BEST_KEY = 'lletres_amb_salut_best_score';
+const STORAGE_BEST_PREFIX = 'lletres_amb_salut_best_';
 const STORAGE_SOUND_KEY = 'lletres_amb_salut_sound_enabled';
 
 const SCENES = {
@@ -11,26 +12,21 @@ const SCENES = {
     label: 'Frase 1 de 4',
     image: 'src/assets/images/escena_fruita_verdura_1796838507730.jpg',
     alt: 'Cistell ple de fruita i verdura fresca sobre una taula assolellada',
-    fullSentence:
-      'Per tenir una bona salut, hem de menjar fruita i verdura cada dia i no abusar dels dolços.',
   },
   2: {
     label: 'Frase 2 de 4',
     image: 'src/assets/images/escena_aigua_esport_1796838508154.jpg',
     alt: 'Got d’aigua fresca, pilota de futbol, corda de saltar i sabatilles esportives al parc',
-    fullSentence: 'També hem de beure molta aigua i fer esport.',
   },
   3: {
     label: 'Frase 3 de 4',
     image: 'src/assets/images/escena_dormir_forts_1796838507280.jpg',
     alt: 'Habitació acollidora amb finestra oberta a la lluna i la sortida del sol',
-    fullSentence: "Hem de dormir prou hores per recuperar l'energia.",
   },
   4: {
     label: 'Frase 4 de 4',
     image: 'src/assets/images/hero_salut_mascota_1796838506384.jpg',
     alt: 'Estrella somrient envoltada de fruita, verdura, aigua i una pilota',
-    fullSentence: 'Així creixerem sans i forts!',
   },
 };
 
@@ -70,9 +66,12 @@ const FULL_STORY_SEGMENTS = [
 
 const FULL_STORY_PLAIN = FULL_STORY_SEGMENTS.map((seg) => seg.text).join('');
 
-const BASE_ROUNDS = [
+/* ==========================================================================
+   Nivell 1: Text de la salut (15 paraules)
+   ========================================================================== */
+const ROUNDS_SALUT = [
   {
-    id: 1,
+    id: 's1',
     scene: 1,
     before: 'Per tenir una bona ',
     correct: 'salut',
@@ -81,7 +80,7 @@ const BASE_ROUNDS = [
     tip: 'En català «salut» acaba amb t.',
   },
   {
-    id: 2,
+    id: 's2',
     scene: 1,
     before: 'Per tenir una bona salut, hem de ',
     correct: 'menjar',
@@ -90,7 +89,7 @@ const BASE_ROUNDS = [
     tip: '«Menjar» comença amb e: men-jar.',
   },
   {
-    id: 3,
+    id: 's3',
     scene: 1,
     before: 'Per tenir una bona salut, hem de menjar ',
     correct: 'fruita',
@@ -99,7 +98,7 @@ const BASE_ROUNDS = [
     tip: '«Fruita» porta i llatina, no pas y.',
   },
   {
-    id: 4,
+    id: 's4',
     scene: 1,
     before: 'Per tenir una bona salut, hem de menjar fruita i ',
     correct: 'verdura',
@@ -108,7 +107,7 @@ const BASE_ROUNDS = [
     tip: '«Verdura» s’escriu amb v, igual que «verd».',
   },
   {
-    id: 5,
+    id: 's5',
     scene: 1,
     before: 'Per tenir una bona salut, hem de menjar fruita i verdura cada dia i no ',
     correct: 'abusar',
@@ -117,7 +116,7 @@ const BASE_ROUNDS = [
     tip: '«Abusar» s’escriu amb b.',
   },
   {
-    id: 6,
+    id: 's6',
     scene: 1,
     before: 'Per tenir una bona salut, hem de menjar fruita i verdura cada dia i no abusar dels ',
     correct: 'dolços',
@@ -126,7 +125,7 @@ const BASE_ROUNDS = [
     tip: '«Dolços» porta ce trencada (ç), ve de «dolç».',
   },
   {
-    id: 7,
+    id: 's7',
     scene: 2,
     before: '',
     correct: 'També',
@@ -135,7 +134,7 @@ const BASE_ROUNDS = [
     tip: 'Davant de b sempre escrivim m: tam-bé.',
   },
   {
-    id: 8,
+    id: 's8',
     scene: 2,
     before: 'També hem de ',
     correct: 'beure',
@@ -144,7 +143,7 @@ const BASE_ROUNDS = [
     tip: '«Beure» aigua va amb b (com «beguda»). Amb v és mirar amb els ulls.',
   },
   {
-    id: 9,
+    id: 's9',
     scene: 2,
     before: 'També hem de beure molta ',
     correct: 'aigua',
@@ -153,7 +152,7 @@ const BASE_ROUNDS = [
     tip: '«Aigua» porta una u després de la g: ai-gua.',
   },
   {
-    id: 10,
+    id: 's10',
     scene: 3,
     before: 'Hem de dormir prou ',
     correct: 'hores',
@@ -162,7 +161,7 @@ const BASE_ROUNDS = [
     tip: '«Hores» comença amb h muda (com «hora»).',
   },
   {
-    id: 11,
+    id: 's11',
     scene: 3,
     before: 'Hem de dormir prou hores per ',
     correct: 'recuperar',
@@ -171,7 +170,7 @@ const BASE_ROUNDS = [
     tip: '«Recuperar» s’escriu amb u: re-cu-pe-rar.',
   },
   {
-    id: 12,
+    id: 's12',
     scene: 3,
     before: "Hem de dormir prou hores per recuperar l'",
     correct: 'energia',
@@ -180,7 +179,7 @@ const BASE_ROUNDS = [
     tip: '«Energia» s’escriu amb g davant de la i.',
   },
   {
-    id: 13,
+    id: 's13',
     scene: 4,
     before: '',
     correct: 'Així',
@@ -189,7 +188,7 @@ const BASE_ROUNDS = [
     tip: 'En català aquest so s’escriu amb ix: ai-xí.',
   },
   {
-    id: 14,
+    id: 's14',
     scene: 4,
     before: 'Així ',
     correct: 'creixerem',
@@ -198,7 +197,7 @@ const BASE_ROUNDS = [
     tip: '«Creixerem» porta e al mig: crei-xe-rem.',
   },
   {
-    id: 15,
+    id: 's15',
     scene: 4,
     before: 'Així creixerem sans i ',
     correct: 'forts',
@@ -207,6 +206,129 @@ const BASE_ROUNDS = [
     tip: '«Forts» conserva la t de «fort» abans de la s.',
   },
 ];
+
+/* ==========================================================================
+   Nivell 2: Repte D, R suau i RR forta (10 paraules)
+   ========================================================================== */
+const ROUNDS_DR = [
+  {
+    id: 'dr1',
+    scene: 1,
+    kicker: 'Repte D i R · d / r suau',
+    before: 'Mengem fruita i verdura ',
+    correct: 'cada',
+    wrong: 'cara',
+    after: ' dia.',
+    tip: '«Cada» s’escriu amb d (ca-da). Amb r suau és «cara»!',
+  },
+  {
+    id: 'dr2',
+    scene: 3,
+    kicker: 'Repte D i R · d / t final',
+    before: "A l'hivern fa molt ",
+    correct: 'fred',
+    wrong: 'fret',
+    after: " i ens posem l'abric.",
+    tip: '«Fred» acaba amb d, com «freda» o «fredor».',
+  },
+  {
+    id: 'dr3',
+    scene: 1,
+    kicker: 'Repte D i R · d / t final',
+    before: 'El bròquil i les fulles són de color ',
+    correct: 'verd',
+    wrong: 'vert',
+    after: '.',
+    tip: '«Verd» acaba amb d, com «verda» i «verdura».',
+  },
+  {
+    id: 'dr4',
+    scene: 4,
+    kicker: 'Repte D i R · d i r suau',
+    before: 'A classe ens asseiem bé a la ',
+    correct: 'cadira',
+    wrong: 'carira',
+    after: '.',
+    tip: '«Cadira» porta d al mig i r suau al final: ca-di-ra.',
+  },
+  {
+    id: 'dr5',
+    scene: 2,
+    kicker: 'Repte D i R · rr forta',
+    before: 'Les flors i les plantes creixen a la ',
+    correct: 'terra',
+    wrong: 'tera',
+    after: '.',
+    tip: 'Quan la r sona forta entre dues vocals, escrivim rr: te-rra!',
+  },
+  {
+    id: 'dr6',
+    scene: 2,
+    kicker: 'Repte D i R · r forta i d',
+    before: 'La bicicleta gira ràpid sobre cada ',
+    correct: 'roda',
+    wrong: 'rora',
+    after: '.',
+    tip: '«Roda» comença amb r forta i porta d al mig: ro-da.',
+  },
+  {
+    id: 'dr7',
+    scene: 2,
+    kicker: 'Repte D i R · grup dr',
+    before: 'Al camí del parc hem trobat una ',
+    correct: 'pedra',
+    wrong: 'pera',
+    after: ' molt llisa.',
+    tip: '«Pedra» porta d i r juntes (pe-dra). La «pera» és una fruita!',
+  },
+  {
+    id: 'dr8',
+    scene: 2,
+    kicker: 'Repte D i R · dues r',
+    before: "Els ocells descansen a les branques d'un ",
+    correct: 'arbre',
+    wrong: 'abde',
+    after: '.',
+    tip: '«Arbre» porta dues r: ar-bre.',
+  },
+  {
+    id: 'dr9',
+    scene: 3,
+    kicker: 'Repte D i R · r suau',
+    before: 'Dormim prou hores per ',
+    correct: 'recuperar',
+    wrong: 'recupperar',
+    after: " l'energia.",
+    tip: '«Recuperar» s’escriu amb una sola p i dues r: re-cu-pe-rar.',
+  },
+  {
+    id: 'dr10',
+    scene: 3,
+    kicker: 'Repte D i R · r / d final',
+    before: 'A la nit hem de ',
+    correct: 'dormir',
+    wrong: 'dormid',
+    after: ' bé per créixer forts.',
+    tip: '«Dormir» acaba amb r, com «menjar» i «jugar».',
+  },
+];
+
+const LEVELS = {
+  salut: {
+    id: 'salut',
+    title: 'Nivell 1: Text de la salut',
+    rounds: ROUNDS_SALUT,
+    otherLevelId: 'dr',
+    otherLevelButton: 'Provar el Nivell 2: Repte D i R',
+  },
+  dr: {
+    id: 'dr',
+    title: 'Nivell 2: Repte D i R',
+    rounds: ROUNDS_DR,
+    otherLevelId: 'salut',
+    otherLevelButton: 'Provar el Nivell 1: Text de la salut',
+  },
+};
 
 const PRAISE_MESSAGES = [
   'Molt bé!',
@@ -281,7 +403,6 @@ class SoundEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    // Cheerful ascending major chord chime (C5 -> E5 -> G5 -> C6)
     this.playTone(523.25, now, 0.18, 0.14, 'triangle');
     this.playTone(659.25, now + 0.08, 0.18, 0.14, 'triangle');
     this.playTone(783.99, now + 0.16, 0.22, 0.15, 'triangle');
@@ -292,7 +413,6 @@ class SoundEngine {
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    // Soft, gentle wooden double tap (non-punitive)
     this.playTone(311.13, now, 0.16, 0.1, 'sine');
     this.playTone(261.63, now + 0.11, 0.2, 0.1, 'sine');
   }
@@ -450,36 +570,92 @@ class ConfettiEngine {
 }
 
 /* ==========================================================================
-   Optional Catalan Web Speech API Helper
+   Catalan Web Speech API (Text-to-Speech ca-ES)
    ========================================================================== */
 const SpeechHelper = {
+  autoTimer: null,
+  cachedVoices: [],
+
+  init() {
+    if (!this.isSupported()) return;
+    const loadVoices = () => {
+      this.cachedVoices = window.speechSynthesis.getVoices() || [];
+    };
+    loadVoices();
+    if ('onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  },
+
   isSupported() {
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
   },
 
   stop() {
+    if (this.autoTimer) {
+      clearTimeout(this.autoTimer);
+      this.autoTimer = null;
+    }
     if (this.isSupported()) {
       window.speechSynthesis.cancel();
     }
+    dom.btnSpeakWord.classList.remove('is-speaking');
   },
 
-  speak(text) {
-    if (!this.isSupported()) return;
+  pickCatalanVoice() {
+    const voices = this.cachedVoices.length
+      ? this.cachedVoices
+      : window.speechSynthesis.getVoices() || [];
+    return (
+      voices.find((v) => v.lang.toLowerCase() === 'ca-es') ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('ca')) ||
+      null
+    );
+  },
+
+  speak(text, { rate = 0.85, highlightWordBtn = false } = {}) {
+    if (!this.isSupported() || !text) return;
+    if (this.autoTimer) {
+      clearTimeout(this.autoTimer);
+      this.autoTimer = null;
+    }
     window.speechSynthesis.cancel();
+
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'ca-ES';
-    utterance.rate = 0.88;
-    const voices = window.speechSynthesis.getVoices();
-    const catalanVoice = voices.find((v) => v.lang.toLowerCase().startsWith('ca'));
-    if (catalanVoice) {
-      utterance.voice = catalanVoice;
+    utterance.rate = rate;
+    const voice = this.pickCatalanVoice();
+    if (voice) {
+      utterance.voice = voice;
     }
+
+    if (highlightWordBtn) {
+      utterance.onstart = () => dom.btnSpeakWord.classList.add('is-speaking');
+      utterance.onend = () => dom.btnSpeakWord.classList.remove('is-speaking');
+      utterance.onerror = () => dom.btnSpeakWord.classList.remove('is-speaking');
+    } else {
+      dom.btnSpeakWord.classList.remove('is-speaking');
+    }
+
     window.speechSynthesis.speak(utterance);
+  },
+
+  speakWordAuto(word) {
+    if (!this.isSupported() || !sound.enabled || !word) return;
+    if (this.autoTimer) {
+      clearTimeout(this.autoTimer);
+    }
+    this.autoTimer = setTimeout(() => {
+      this.autoTimer = null;
+      if (state.screen === 'PLAYING' && !state.roundResolved) {
+        this.speak(word, { rate: 0.82, highlightWordBtn: true });
+      }
+    }, 150);
   },
 };
 
 /* ==========================================================================
-   SVG Icons (Static, accessible inline strings)
+   SVG Icons (Static inline templates)
    ========================================================================== */
 const ICONS = {
   check:
@@ -498,6 +674,7 @@ const confetti = new ConfettiEngine(document.getElementById('confetti-canvas'));
 
 const state = {
   screen: 'START', // 'START' | 'PLAYING' | 'VICTORY'
+  levelId: 'salut', // 'salut' | 'dr'
   mode: 'order', // 'order' | 'shuffle'
   rounds: [],
   currentIndex: 0,
@@ -508,7 +685,6 @@ const state = {
   roundResolved: false,
 };
 
-// DOM References
 const dom = {
   brandHome: document.getElementById('brand-home'),
   hudMeta: document.getElementById('hud-meta'),
@@ -526,6 +702,7 @@ const dom = {
   screenPlay: document.getElementById('screen-play'),
   screenVictory: document.getElementById('screen-victory'),
 
+  levelCards: document.querySelectorAll('.level-card'),
   modeButtons: document.querySelectorAll('.mode-btn'),
   btnStart: document.getElementById('btn-start'),
   bestScoreNote: document.getElementById('best-score-note'),
@@ -533,6 +710,7 @@ const dom = {
   sceneImage: document.getElementById('scene-image'),
   sentenceLabel: document.getElementById('sentence-label'),
   btnSpeak: document.getElementById('btn-speak'),
+  btnSpeakWord: document.getElementById('btn-speak-word'),
   sentenceText: document.getElementById('sentence-text'),
 
   optionButtons: [document.getElementById('option-0'), document.getElementById('option-1')],
@@ -553,10 +731,13 @@ const dom = {
   victoryStars: document.getElementById('victory-stars'),
   victoryHeading: document.getElementById('victory-heading'),
   victorySummary: document.getElementById('victory-summary'),
+  storySheetTitle: document.getElementById('story-sheet-title'),
   btnSpeakStory: document.getElementById('btn-speak-story'),
+  btnSpeakStoryLabel: document.getElementById('btn-speak-story-label'),
   fullStoryText: document.getElementById('full-story-text'),
   btnPlayAgain: document.getElementById('btn-play-again'),
-  btnPlayShuffle: document.getElementById('btn-play-shuffle'),
+  btnSwitchLevel: document.getElementById('btn-switch-level'),
+  btnSwitchLevelLabel: document.getElementById('btn-switch-level-label'),
 };
 
 function shuffleArray(items) {
@@ -568,9 +749,9 @@ function shuffleArray(items) {
   return copy;
 }
 
-function getBestScore() {
+function getBestScore(levelId) {
   try {
-    const raw = localStorage.getItem(STORAGE_BEST_KEY);
+    const raw = localStorage.getItem(`${STORAGE_BEST_PREFIX}${levelId}`);
     const num = Number(raw);
     return Number.isFinite(num) && num > 0 ? num : 0;
   } catch {
@@ -578,17 +759,53 @@ function getBestScore() {
   }
 }
 
-function saveBestScore(score) {
-  const prev = getBestScore();
+function saveBestScore(levelId, score) {
+  const prev = getBestScore(levelId);
   if (score > prev) {
     try {
-      localStorage.setItem(STORAGE_BEST_KEY, String(score));
+      localStorage.setItem(`${STORAGE_BEST_PREFIX}${levelId}`, String(score));
     } catch {
       // Ignore storage errors
     }
     return true;
   }
   return false;
+}
+
+function getFullSentence(round) {
+  return `${round.before}${round.correct}${round.after}`;
+}
+
+/**
+ * Renderitza una paraula dins d'una targeta.
+ * Si highlightDR és true, destaca les lletres 'd' en blau i les 'r'/'rr' en vermell
+ * sense trencar els traços de la lletra lligada.
+ */
+function renderWordText(containerEl, word, highlightDR = false) {
+  containerEl.textContent = '';
+  if (!highlightDR) {
+    containerEl.textContent = word;
+    return;
+  }
+
+  const parts = word.split(/(rr|r|d)/gi);
+  parts.forEach((part) => {
+    if (!part) return;
+    const lower = part.toLowerCase();
+    if (lower === 'd') {
+      const span = document.createElement('span');
+      span.className = 'hl-d';
+      span.textContent = part;
+      containerEl.appendChild(span);
+    } else if (lower === 'r' || lower === 'rr') {
+      const span = document.createElement('span');
+      span.className = 'hl-r';
+      span.textContent = part;
+      containerEl.appendChild(span);
+    } else {
+      containerEl.appendChild(document.createTextNode(part));
+    }
+  });
 }
 
 function updateSoundUI() {
@@ -601,14 +818,32 @@ function updateSoundUI() {
 }
 
 function updateBestScoreDisplay() {
-  const best = getBestScore();
-  const maxScore = BASE_ROUNDS.length * 10;
+  const level = LEVELS[state.levelId];
+  const best = getBestScore(state.levelId);
+  const maxScore = level.rounds.length * 10;
   if (best > 0) {
-    dom.bestScoreNote.textContent = `Millor puntuació: ${best} / ${maxScore} punts`;
+    dom.bestScoreNote.textContent = `Rècord: ${best} / ${maxScore} punts`;
     dom.bestScoreNote.hidden = false;
   } else {
     dom.bestScoreNote.hidden = true;
   }
+}
+
+function syncLevelCards() {
+  dom.levelCards.forEach((card) => {
+    const active = card.dataset.level === state.levelId;
+    card.classList.toggle('is-active', active);
+    card.setAttribute('aria-checked', String(active));
+  });
+  updateBestScoreDisplay();
+}
+
+function syncModeButtons() {
+  dom.modeButtons.forEach((btn) => {
+    const active = btn.dataset.mode === state.mode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
 }
 
 function showScreen(screenName) {
@@ -670,13 +905,35 @@ function setFeedback(kind, title, tip = '') {
   }
 
   dom.feedbackTitle.textContent = title;
-  if (tip) {
+  dom.feedbackTip.textContent = '';
+
+  if (typeof tip === 'function') {
+    tip(dom.feedbackTip);
+    dom.feedbackTip.hidden = false;
+  } else if (tip) {
     dom.feedbackTip.textContent = tip;
     dom.feedbackTip.hidden = false;
   } else {
-    dom.feedbackTip.textContent = '';
     dom.feedbackTip.hidden = true;
   }
+}
+
+function renderDRLegendTip(containerEl) {
+  containerEl.appendChild(document.createTextNode('Mira les lletres: '));
+
+  const dSpan = document.createElement('span');
+  dSpan.className = 'legend-d';
+  dSpan.textContent = 'd en blau';
+  containerEl.appendChild(dSpan);
+
+  containerEl.appendChild(document.createTextNode(' · '));
+
+  const rSpan = document.createElement('span');
+  rSpan.className = 'legend-r';
+  rSpan.textContent = 'r / rr en vermell';
+  containerEl.appendChild(rSpan);
+
+  containerEl.appendChild(document.createTextNode('. Torna-ho a provar!'));
 }
 
 function renderRound() {
@@ -687,7 +944,7 @@ function renderRound() {
   state.hadMistakeThisRound = false;
   state.roundResolved = false;
 
-  // Randomize left/right (or top/bottom) position every single turn
+  // Randomize left/right (or top/bottom) order every single turn
   const correctFirst = Math.random() < 0.5;
   state.currentOptions = correctFirst
     ? [
@@ -700,19 +957,19 @@ function renderRound() {
       ];
 
   // Update scene illustration and context sentence
-  dom.sentenceLabel.textContent = scene.label;
+  dom.sentenceLabel.textContent = round.kicker || scene.label;
   dom.sceneImage.hidden = false;
   dom.sceneImage.nextElementSibling.hidden = true;
   dom.sceneImage.src = scene.image;
   dom.sceneImage.alt = scene.alt;
   renderSentence(round, null);
 
-  // Render the two large word buttons
+  // Render the two large word buttons without color highlight on first try
   dom.optionButtons.forEach((btn, idx) => {
     const opt = state.currentOptions[idx];
     btn.disabled = false;
     btn.classList.remove('is-correct', 'is-wrong', 'is-dimmed');
-    dom.optionTexts[idx].textContent = opt.text;
+    renderWordText(dom.optionTexts[idx], opt.text, false);
     dom.optionStatuses[idx].textContent = '';
     btn.setAttribute('aria-label', `Opció ${idx + 1}: ${opt.text}`);
   });
@@ -720,9 +977,12 @@ function renderRound() {
   // Reset feedback bar
   dom.btnReveal.hidden = true;
   dom.btnNext.hidden = true;
-  setFeedback('idle', 'Toca la paraula que creguis que està ben escrita.');
+  setFeedback('idle', 'Escolta la paraula i toca la que està ben escrita.');
 
   updateHUD();
+
+  // Auto-play the word in Catalan (ca-ES) at the start of every new round
+  SpeechHelper.speakWordAuto(round.correct);
 }
 
 function handleOptionClick(index) {
@@ -765,17 +1025,19 @@ function handleOptionClick(index) {
     confetti.burst(34, 0.56);
     updateHUD();
   } else {
+    // Second-attempt visual aid: do NOT reveal solution immediately.
+    // Highlight 'd' in blue and 'r'/'rr' in red on BOTH cards so the child can compare!
     state.hadMistakeThisRound = true;
     clickedBtn.classList.add('is-wrong');
     clickedBtn.disabled = true;
     dom.optionStatuses[index].textContent = 'Torna-ho a provar';
 
-    setFeedback(
-      'wrong',
-      'Ui, gairebé! Mira bé les lletres.',
-      'Pots provar l’altra paraula o veure la resposta correcta.'
-    );
-    dom.btnReveal.hidden = false;
+    state.currentOptions.forEach((opt, idx) => {
+      renderWordText(dom.optionTexts[idx], opt.text, true);
+    });
+
+    setFeedback('wrong', "Fixa't bé en la D i la R!", renderDRLegendTip);
+    dom.btnReveal.hidden = true;
     sound.playWrong();
   }
 }
@@ -820,28 +1082,50 @@ function handleNextRound() {
   }
 }
 
-function renderFullStory() {
+function renderVictoryReview() {
   dom.fullStoryText.textContent = '';
-  FULL_STORY_SEGMENTS.forEach((seg) => {
-    if (seg.highlight) {
-      const span = document.createElement('span');
-      span.className = 'story-word-ok';
-      span.textContent = seg.text;
-      dom.fullStoryText.appendChild(span);
-    } else {
-      dom.fullStoryText.appendChild(document.createTextNode(seg.text));
-    }
-  });
+
+  if (state.levelId === 'salut') {
+    dom.storySheetTitle.textContent = 'El text complet ben escrit';
+    dom.btnSpeakStoryLabel.textContent = 'Escolta el text';
+
+    FULL_STORY_SEGMENTS.forEach((seg) => {
+      if (seg.highlight) {
+        const span = document.createElement('span');
+        span.className = 'story-word-ok';
+        span.textContent = seg.text;
+        dom.fullStoryText.appendChild(span);
+      } else {
+        dom.fullStoryText.appendChild(document.createTextNode(seg.text));
+      }
+    });
+  } else {
+    dom.storySheetTitle.textContent = 'Paraules superades del Repte D i R';
+    dom.btnSpeakStoryLabel.textContent = 'Escolta les paraules';
+
+    const listWrap = document.createElement('div');
+    listWrap.className = 'dr-word-list';
+
+    ROUNDS_DR.forEach((round) => {
+      const item = document.createElement('span');
+      item.className = 'dr-word-item lligada';
+      renderWordText(item, round.correct, true);
+      listWrap.appendChild(item);
+    });
+
+    dom.fullStoryText.appendChild(listWrap);
+  }
 }
 
 function showVictoryScreen() {
   SpeechHelper.stop();
+  const level = LEVELS[state.levelId];
   const total = state.rounds.length;
   const maxScore = total * 10;
   const ratio = state.score / maxScore;
 
   let starsEarned = 1;
-  let heading = 'Has completat el text!';
+  let heading = 'Has completat el nivell!';
   if (ratio >= 0.85) {
     starsEarned = 3;
     heading = 'Excel·lent! Ets un crac de les lletres!';
@@ -850,7 +1134,7 @@ function showVictoryScreen() {
     heading = 'Molt bona feina!';
   }
 
-  const isNewRecord = saveBestScore(state.score);
+  const isNewRecord = saveBestScore(state.levelId, state.score);
 
   dom.victoryStars.innerHTML = [1, 2, 3]
     .map((n) => ICONS.star.replace('{CLASS}', n <= starsEarned ? 'is-earned' : 'is-empty'))
@@ -859,25 +1143,28 @@ function showVictoryScreen() {
 
   dom.victoryHeading.textContent = heading;
   const recordText = isNewRecord ? ' · Nou rècord!' : '';
-  dom.victorySummary.textContent = `Puntuació final: ${state.score} / ${maxScore} punts · ${state.firstTryCorrect} de ${total} a la primera${recordText}`;
+  dom.victorySummary.textContent = `${level.title} · ${state.score} / ${maxScore} punts · ${state.firstTryCorrect} de ${total} a la primera${recordText}`;
 
-  renderFullStory();
+  dom.btnSwitchLevelLabel.textContent = level.otherLevelButton;
+
+  renderVictoryReview();
   showScreen('VICTORY');
 
   sound.playVictory();
   confetti.shower();
 }
 
-function startGame(modeOverride = null) {
+function startGame(levelOverride = null) {
   SpeechHelper.stop();
   confetti.clear();
 
-  if (modeOverride) {
-    state.mode = modeOverride;
-    syncModeButtons();
+  if (levelOverride && LEVELS[levelOverride]) {
+    state.levelId = levelOverride;
+    syncLevelCards();
   }
 
-  state.rounds = state.mode === 'shuffle' ? shuffleArray(BASE_ROUNDS) : [...BASE_ROUNDS];
+  const baseRounds = LEVELS[state.levelId].rounds;
+  state.rounds = state.mode === 'shuffle' ? shuffleArray(baseRounds) : [...baseRounds];
   state.currentIndex = 0;
   state.score = 0;
   state.firstTryCorrect = 0;
@@ -886,14 +1173,6 @@ function startGame(modeOverride = null) {
 
   showScreen('PLAYING');
   renderRound();
-}
-
-function syncModeButtons() {
-  dom.modeButtons.forEach((btn) => {
-    const active = btn.dataset.mode === state.mode;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-pressed', String(active));
-  });
 }
 
 function returnToStart() {
@@ -906,14 +1185,18 @@ function returnToStart() {
    Event Listeners & Initialization
    ========================================================================== */
 function init() {
+  SpeechHelper.init();
   updateSoundUI();
-  updateBestScoreDisplay();
+  syncLevelCards();
   syncModeButtons();
 
-  // Enable Web Speech read-aloud buttons when browser supports it
+  // Show speech controls when Web Speech API is supported
   if (SpeechHelper.isSupported()) {
     dom.btnSpeak.hidden = false;
     dom.btnSpeakStory.hidden = false;
+    dom.btnSpeakWord.hidden = false;
+  } else {
+    dom.btnSpeakWord.hidden = true;
   }
 
   dom.brandHome.addEventListener('click', (e) => {
@@ -924,13 +1207,25 @@ function init() {
   dom.btnSound.addEventListener('click', () => {
     sound.setEnabled(!sound.enabled);
     updateSoundUI();
-    if (sound.enabled) {
+    if (!sound.enabled) {
+      SpeechHelper.stop();
+    } else {
       sound.playReveal();
     }
   });
 
   dom.btnRestartTop.addEventListener('click', () => {
     returnToStart();
+  });
+
+  dom.levelCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const nextLevel = card.dataset.level;
+      if (nextLevel && LEVELS[nextLevel]) {
+        state.levelId = nextLevel;
+        syncLevelCards();
+      }
+    });
   });
 
   dom.modeButtons.forEach((btn) => {
@@ -951,29 +1246,53 @@ function init() {
   dom.btnReveal.addEventListener('click', handleRevealCorrect);
   dom.btnNext.addEventListener('click', handleNextRound);
 
-  dom.btnSpeak.addEventListener('click', () => {
+  // Big speaker button: repeat target word in Catalan
+  dom.btnSpeakWord.addEventListener('click', () => {
     const round = state.rounds[state.currentIndex];
     if (round) {
-      const scene = SCENES[round.scene];
-      SpeechHelper.speak(scene.fullSentence);
+      SpeechHelper.speak(round.correct, { rate: 0.82, highlightWordBtn: true });
     }
   });
 
+  // Sentence speaker button: read full sentence in Catalan
+  dom.btnSpeak.addEventListener('click', () => {
+    const round = state.rounds[state.currentIndex];
+    if (round) {
+      SpeechHelper.speak(getFullSentence(round), { rate: 0.86, highlightWordBtn: false });
+    }
+  });
+
+  // Victory review speaker button
   dom.btnSpeakStory.addEventListener('click', () => {
-    SpeechHelper.speak(FULL_STORY_PLAIN);
+    if (state.levelId === 'salut') {
+      SpeechHelper.speak(FULL_STORY_PLAIN, { rate: 0.86 });
+    } else {
+      const wordsText = ROUNDS_DR.map((r) => r.correct).join('. ');
+      SpeechHelper.speak(wordsText, { rate: 0.82 });
+    }
   });
 
   dom.btnPlayAgain.addEventListener('click', () => {
-    startGame('order');
+    startGame(state.levelId);
   });
 
-  dom.btnPlayShuffle.addEventListener('click', () => {
-    startGame('shuffle');
+  dom.btnSwitchLevel.addEventListener('click', () => {
+    const otherId = LEVELS[state.levelId].otherLevelId;
+    startGame(otherId);
   });
 
   // Keyboard support for desktop classrooms & accessibility
   document.addEventListener('keydown', (e) => {
     if (state.screen !== 'PLAYING') return;
+
+    if (e.key === 'r' || e.key === 'R') {
+      const round = state.rounds[state.currentIndex];
+      if (round) {
+        e.preventDefault();
+        SpeechHelper.speak(round.correct, { rate: 0.82, highlightWordBtn: true });
+      }
+      return;
+    }
 
     if (!state.roundResolved) {
       if (e.key === '1' || e.key === 'ArrowLeft') {
@@ -988,7 +1307,7 @@ function init() {
         }
       }
     } else if (e.key === 'Enter' || e.key === ' ') {
-      if (document.activeElement !== dom.btnSpeak) {
+      if (document.activeElement !== dom.btnSpeak && document.activeElement !== dom.btnSpeakWord) {
         e.preventDefault();
         handleNextRound();
       }
