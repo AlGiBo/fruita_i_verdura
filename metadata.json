@@ -1,0 +1,6 @@
+{
+  "name": "Lletres amb Salut",
+  "description": "Joc educatiu d'ortografia en català amb lletra lligada escolar per a nens i nenes de 7 anys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

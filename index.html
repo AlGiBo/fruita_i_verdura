@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lletres amb Salut — Joc d'ortografia en lletra lligada</title>
+    <meta
+      name="description"
+      content="Joc educatiu d'ortografia en català amb lletra lligada escolar per a nens i nenes de 7 anys."
+    />
+    <meta property="og:title" content="Lletres amb Salut" />
+    <meta
+      property="og:description"
+      content="Joc educatiu d'ortografia en català amb lletra lligada escolar per a nens i nenes de 7 anys."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Playwrite+ES:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Confetti overlay for celebrations -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="app-shell">
+      <!-- Top Bar: clean 3-zone header -->
+      <header class="topbar" role="banner">
+        <div class="topbar-inner">
+          <a href="#inici" id="brand-home" class="brand-title" aria-label="Tornar a la pantalla d'inici">
+            Lletres amb Salut
+          </a>
+
+          <div id="hud-meta" class="hud-meta" aria-live="polite" hidden>
+            <span id="hud-progress" class="tabular-nums">Paraula 1 / 15</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="hud-score" class="tabular-nums">0 punts</span>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              id="btn-sound"
+              class="icon-btn"
+              aria-pressed="false"
+              aria-label="Silenciar els sons"
+              title="Activar o silenciar els sons"
+            >
+              <svg id="icon-sound-on" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg id="icon-sound-off" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="22" y1="9" x2="16" y2="15"></line>
+                <line x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span class="btn-label-desktop" id="label-sound">So activat</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-restart-top"
+              class="icon-btn"
+              aria-label="Tornar a començar"
+              title="Tornar a l'inici"
+              hidden
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="btn-label-desktop">Inici</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="progress-track" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Progrés de la partida" hidden>
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </header>
+
+      <main class="main-stage" id="main-stage">
+        <!-- SCREEN 1: TITLE / START -->
+        <section id="screen-start" class="screen screen-start" aria-labelledby="start-heading">
+          <div class="start-grid">
+            <div class="start-copy">
+              <p class="kicker">Ortografia en lletra lligada · 7 anys</p>
+              <h1 id="start-heading" class="hero-title">
+                Tria la paraula ben escrita
+              </h1>
+              <p class="hero-desc">
+                Llegeix cada frase amb atenció i toca la paraula correcta en lletra lligada per completar la història sobre com tenir una bona salut.
+              </p>
+
+              <div class="sample-strip" aria-hidden="true">
+                <div class="pauta-sample">
+                  <span class="lligada sample-word">salut</span>
+                </div>
+                <span class="sample-caption">15 paraules clau del text escolar</span>
+              </div>
+
+              <div class="mode-selector" role="group" aria-label="Ordre de les paraules">
+                <button type="button" class="mode-btn is-active" data-mode="order" aria-pressed="true">
+                  En ordre del text
+                </button>
+                <button type="button" class="mode-btn" data-mode="shuffle" aria-pressed="false">
+                  Paraules barrejades
+                </button>
+              </div>
+
+              <div class="start-cta-row">
+                <button type="button" id="btn-start" class="btn-primary btn-lg">
+                  <span>Començar a jugar</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <p id="best-score-note" class="best-score-note tabular-nums" hidden></p>
+              </div>
+            </div>
+
+            <div class="start-visual">
+              <div class="illustration-frame illustration-hero">
+                <img
+                  src="src/assets/images/hero_salut_mascota_1796838506384.jpg"
+                  alt="Il·lustració escolar amb pomes, taronges, bròquil, pastanagues, un got d'aigua, una pilota i una estrella somrient"
+                  referrerpolicy="no-referrer"
+                  class="illustration-img"
+                  onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                />
+                <div class="illustration-fallback" hidden>
+                  <span class="lligada fallback-title">Bona salut!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 2: ACTIVE GAMEPLAY -->
+        <section id="screen-play" class="screen screen-play" aria-label="Partida en curs" hidden>
+          <div class="play-container">
+            <!-- Context Sentence Card -->
+            <div class="context-card">
+              <div class="context-visual">
+                <img
+                  id="scene-image"
+                  src="src/assets/images/escena_fruita_verdura_1796838507730.jpg"
+                  alt="Escena de la frase"
+                  referrerpolicy="no-referrer"
+                  class="scene-img"
+                  onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                />
+                <div class="scene-fallback" hidden>
+                  <svg class="scene-fallback-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12 2L15 8.5L22 9.3L17 14L18.5 21L12 17.5L5.5 21L7 14L2 9.3L9 8.5L12 2Z"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="context-body">
+                <div class="context-header-row">
+                  <span id="sentence-label" class="context-kicker">Frase 1 de 4</span>
+                  <button
+                    type="button"
+                    id="btn-speak"
+                    class="speak-btn"
+                    aria-label="Escoltar la frase en veu alta"
+                    hidden
+                  >
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <span>Escolta</span>
+                  </button>
+                </div>
+
+                <p id="sentence-text" class="sentence-text lligada" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Question prompt -->
+            <p class="question-prompt" id="question-prompt">
+              Quina paraula està ben escrita?
+            </p>
+
+            <!-- Two Huge Word Option Cards -->
+            <div class="options-grid" role="group" aria-labelledby="question-prompt">
+              <button type="button" id="option-0" class="word-card" data-index="0">
+                <span class="pauta-lines" aria-hidden="true"></span>
+                <span class="word-card-text lligada" id="option-0-text"></span>
+                <span class="word-card-status" id="option-0-status" aria-hidden="true"></span>
+              </button>
+
+              <button type="button" id="option-1" class="word-card" data-index="1">
+                <span class="pauta-lines" aria-hidden="true"></span>
+                <span class="word-card-text lligada" id="option-1-text"></span>
+                <span class="word-card-status" id="option-1-status" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Feedback & Next Controls -->
+            <div id="feedback-bar" class="feedback-bar is-idle" role="status" aria-live="polite">
+              <div class="feedback-content">
+                <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+                <div class="feedback-text-wrap">
+                  <p id="feedback-title" class="feedback-title">Toca la paraula que creguis que està ben escrita.</p>
+                  <p id="feedback-tip" class="feedback-tip" hidden></p>
+                </div>
+              </div>
+
+              <div class="feedback-actions">
+                <button type="button" id="btn-reveal" class="btn-secondary" hidden>
+                  Veure la correcta
+                </button>
+                <button type="button" id="btn-next" class="btn-primary" hidden>
+                  <span id="btn-next-label">Següent paraula</span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 3: END / CELEBRATION -->
+        <section id="screen-victory" class="screen screen-victory" aria-labelledby="victory-heading" hidden>
+          <div class="victory-container">
+            <div class="victory-header">
+              <div id="victory-stars" class="victory-stars" aria-label="Estrelles aconseguides"></div>
+              <h1 id="victory-heading" class="victory-title">Molt bona feina!</h1>
+              <p id="victory-summary" class="victory-summary tabular-nums"></p>
+            </div>
+
+            <div class="story-sheet">
+              <div class="story-sheet-header">
+                <span class="context-kicker">El text complet ben escrit</span>
+                <button
+                  type="button"
+                  id="btn-speak-story"
+                  class="speak-btn"
+                  aria-label="Escoltar tot el text en veu alta"
+                  hidden
+                >
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                  <span>Escolta el text</span>
+                </button>
+              </div>
+
+              <p id="full-story-text" class="full-story-text lligada"></p>
+            </div>
+
+            <div class="victory-actions">
+              <button type="button" id="btn-play-again" class="btn-primary btn-lg">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Tornar a jugar</span>
+              </button>
+              <button type="button" id="btn-play-shuffle" class="btn-secondary btn-lg">
+                <span>Jugar barrejat</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

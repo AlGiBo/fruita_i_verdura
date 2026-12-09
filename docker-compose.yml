@@ -1,0 +1,9 @@
+services:
+  lletres-amb-salut:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lletres-amb-salut
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
