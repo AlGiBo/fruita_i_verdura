@@ -1,13 +1,27 @@
+# Etapa 1: Compilació del projecte amb Vite (Node 22 Alpine)
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+# Instal·lació de dependències (compatible amb o sense package-lock.json)
+COPY package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+
+# Copiem el codi font i compilem a /app/dist
+COPY . .
+RUN npm run build
+
+# Etapa 2: Servidor estàtic lleuger amb Nginx Alpine
 FROM nginx:alpine
 
-# Configuració lleugera de Nginx amb gzip i memòria cau per a fitxers estàtics
+# Netegem els fitxers per defecte de Nginx
+RUN rm -rf /usr/share/nginx/html/*
+
+# Configuració de Nginx (MIME types, gzip i cache correcta per a SPA/assets)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Copiem els fitxers estàtics purs (HTML5, CSS3, JS i il·lustracions)
-COPY index.html /usr/share/nginx/html/index.html
-COPY style.css /usr/share/nginx/html/style.css
-COPY app.js /usr/share/nginx/html/app.js
-COPY src/assets /usr/share/nginx/html/src/assets
+# Copiem la sortida compilada (HTML, CSS/JS empaquetats i imatges)
+COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
 
